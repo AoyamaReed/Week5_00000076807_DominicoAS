@@ -21,7 +21,6 @@ export default function userList () {
                 <TouchableOpacity style={styles.card}>
                 <Avatar.Image
                     source={{ uri:users.photo_url }}
-                    style={styles.avatar}
                 />
                 <View>
                     <Text style={styles.boldText}>{users.name}</Text>

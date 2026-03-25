@@ -5,6 +5,7 @@ import { useTheme , Icon } from "react-native-paper";
 import { AppTheme } from "./Theme";
 import userData from "../data.json";
 import {Link} from "expo-router";
+import Animated, { SlideInDown, SlideInLeft, SlideInRight, SlideInUp } from 'react-native-reanimated';
 
 export default function userList () {
     const theme = useTheme<AppTheme>();
@@ -12,7 +13,7 @@ export default function userList () {
     return (
         <ScrollView style={{ backgroundColor: theme.colors.background }}>
         {userData.map((users, index) => (
-          <View style={styles.container} key={index}>
+          <Animated.View style={styles.container} key={index} entering={SlideInDown.duration(500 + index * 200)}>
             <View>
                 <Link href={{
                     pathname: "/profile",
@@ -29,7 +30,7 @@ export default function userList () {
                 </TouchableOpacity>
                 </Link>
             </View>
-          </View>
+          </Animated.View>
         ))}
       </ScrollView>
     );
